@@ -35,7 +35,7 @@ def serve(port: int, open_browser: bool):
 
 def check(args):
     from .pipeline import analyze
-    from .report import write_html, write_json, write_xlsx
+    from .report import write_html, write_xlsx
 
     folder = Path(args.folder)
     if not folder.is_dir():
@@ -48,7 +48,7 @@ def check(args):
     res = analyze(inputs, use_llm=args.llm, line_list=Path(args.line_list) if args.line_list else None,
                   pfd_paths=[Path(p) for p in args.pfd],
                   progress=lambda d, t, m: print(f"[{d}/{t}] {m}"))
-    write_json(res, out / "report.json")
+
     write_xlsx(res, out / "report.xlsx")
     write_html(res, out / "report.html")
     c = Counter(i["status"] for i in res["review"]["items"])

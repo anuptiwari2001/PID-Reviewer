@@ -56,7 +56,7 @@ function draw(){
 }
 async function show(id,s){
   const base='/api/batches/'+id, review=await (await fetch(base+'/review')).json();
-  let h=`<p><a href="${base}/report.xlsx">Download Excel</a> &nbsp; <a href="${base}/report.html" target="_blank">Open HTML report</a> &nbsp; <a href="${base}/report.json">Download JSON</a></p>
+  let h=`<p><a href="${base}/report.xlsx">Download Excel</a> &nbsp; <a href="${base}/report.html" target="_blank">Open HTML report</a></p>
   <p>Consistency checks: High ${s.summary.High}, Medium ${s.summary.Medium}, Low ${s.summary.Low}, Review ${s.summary.Review}. Details are in the reports.</p>`;
   if((s.errors||[]).length) h+='<p class="Finding">'+s.errors.map(e=>esc(e.file+': '+e.error)).join('<br>')+'</p>';
   if(review){
