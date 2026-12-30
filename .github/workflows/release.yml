@@ -22,7 +22,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
 
   pypi:
-    needs: windows
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
