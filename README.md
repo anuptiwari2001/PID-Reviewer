@@ -2,6 +2,8 @@
 
 Screens P&ID PDFs for common design gaps and drawing inconsistencies. It runs on your own computer.
 
+![How P&ID Reviewer works](assets/workflow.gif)
+
 - Relief on vessels and tanks
 - Control loop completeness
 - Valve fail positions
@@ -36,3 +38,7 @@ Uploads and reports are stored in `%LOCALAPPDATA%\PIDReviewer` on Windows, or `~
 ## Licence
 
 AGPL-3.0-or-later. Uses PyMuPDF (AGPL or commercial licence from Artifex).
+
+## Connectivity checks
+
+An ontology graph (sheets, line runs, equipment, instruments, valves, nozzles, off-page connectors) drives extra checks for routing, tagging, piping spec and safety. Results are in the `Inconsistency report` sheet of report.xlsx, relations in `Ontology`. Tracing is geometric, so verify each item on the drawing.
