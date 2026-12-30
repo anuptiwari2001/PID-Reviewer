@@ -77,6 +77,27 @@ def write_xlsx(job: dict, path: Path):
         for note in job["review"]["skipped"]:
             ws.append(["Not checked", "", "", "", "", "", note])
 
+    ws = wb.create_sheet("Inconsistency report", 1)
+    ws.append(["Category", "Severity", "Rule", "File", "Page", "Sheet", "Tag", "Message", "Evidence", "Reviewer comment"])
+    for f in sorted((f for f in job["findings"] if f["group"][:2] in ("1.", "2.", "3.", "4.")),
+                    key=lambda f: (f["group"], SEV_ORDER.get(f["severity"], 9), f["sheet"])):
+        ws.append([f[k] for k in ("group", "severity", "rule", "file", "page", "sheet", "tag", "message", "evidence")] + [""])
+        ws.cell(ws.max_row, 2).fill = PatternFill("solid", fgColor=SEV_COLOR.get(f["severity"], "FFFFFF"))
+    for col, w in zip("ABCDEFGHIJ", (26, 10, 30, 24, 6, 22, 18, 70, 35, 30)):
+        ws.column_dimensions[col].width = w
+    for row in ws.iter_rows():
+        for cell in row:
+            cell.alignment = Alignment(wrap_text=True, vertical="top")
+    for cell in ws[1]:
+        cell.font = Font(bold=True)
+    ws.freeze_panes = "A2"
+    ws.auto_filter.ref = ws.dimensions
+
+    ws = wb.create_sheet("Ontology")
+    ws.append(["Subject", "Relation", "Object"])
+    for t in job.get("ontology", []):
+        ws.append(t)
+
     ws = wb.create_sheet("Line index")
     ws.append(["Line key", "Size", "Spec", "Insulation", "Sheet", "As written"])
     for r in job["index"]["lines"]:

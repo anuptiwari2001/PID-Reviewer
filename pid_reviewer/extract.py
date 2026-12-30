@@ -85,6 +85,30 @@ class Sheet:
     notes: list[str] = field(default_factory=list)
     index: "SegIndex | None" = None
     valves: list[tuple[float, float, float, float]] = field(default_factory=list)  # cx, cy, w, h
+    arrows: list[tuple[float, float, float, float]] = field(default_factory=list)
+
+
+def _arrows(page):
+    """Small filled triangles as (x, y, dir_x, dir_y); the tip is opposite the shortest edge."""
+    out, m = [], page.rotation_matrix
+    for d in page.get_drawings():
+        if d.get("fill") is None or max(d["rect"].width, d["rect"].height) > 16:
+            continue
+        pts = []
+        for it in d["items"]:
+            if it[0] == "l":
+                for p in it[1:3]:
+                    q = p * m
+                    if all(abs(q - r) > .5 for r in pts):
+                        pts.append(q)
+        if len(pts) == 3:
+            k = min(range(3), key=lambda i: abs(pts[i - 1] - pts[i - 2]))
+            base = (pts[k - 1] + pts[k - 2]) * .5
+            v = pts[k] - base
+            if abs(v):
+                c = (pts[0] + pts[1] + pts[2]) / 3
+                out.append((c.x, c.y, v.x / abs(v), v.y / abs(v)))
+    return out
 
 
 # ---------------------------------------------------------------- geometry
@@ -248,6 +272,7 @@ def extract_sheet(page, file: str, page_no: int, sheet_id: str) -> Sheet:
     sh.titleblock = " ".join(l.text for l in lines if l.cx > 0.55 * w and l.cy > 0.75 * h)
     sh.index = SegIndex(_segments(page))
     sh.valves = _valves(page)
+    sh.arrows = _arrows(page)
 
     # notes (found first so their tags are not mistaken for drawn tags)
     note_ids: set[int] = set()

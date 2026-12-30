@@ -6,6 +6,7 @@ from typing import Callable
 
 from . import llm_notes
 from .extract import extract_pdf
+from .ontology import analyse
 from .review import run_review
 from .rules_engine import check_sheet, check_batch, load_rules, Finding
 
@@ -65,6 +66,9 @@ def analyze(pdf_paths: list[Path], use_llm: bool = True,
 
     findings += check_batch(sheets, rules, notes_by_sheet)
 
+    onto_findings, triples = analyse(sheets)
+    findings += onto_findings
+
     review_result = None
     if review:
         if progress:
@@ -100,6 +104,7 @@ def analyze(pdf_paths: list[Path], use_llm: bool = True,
         "errors": errors,
         "review": review_result,
         "findings": [f.to_dict() for f in findings],
+        "ontology": triples,
         "index": {"lines": index_lines, "instruments": index_inst},
         "notes": notes,
     }
