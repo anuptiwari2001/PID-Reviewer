@@ -6,11 +6,17 @@ Screens P&ID PDFs for common design gaps and drawing inconsistencies. It runs on
 
 ![P&ID Reviewer scanning a sample P&ID and finding issues](assets/pid_demo.gif)
 
-- Relief on vessels and tanks
-- Control loop completeness
-- Valve fail positions
-- Isolation for maintenance
-- Consistency with a line list and PFD (both optional)
+## What It Checks
+
+| Category | Example Checks |
+| --- | --- |
+| **Relief & Safety** | Missing PSV / relief device on pressure vessels and tanks |
+| **Control Loops** | Loop completeness (transmitter, controller, control valve) |
+| **Valve Fail Positions** | Missing fail-open / fail-closed (`FO` / `FC` / `FL`) labels |
+| **Isolation for Maintenance** | Suction / discharge block valve checks on rotating equipment |
+| **Line List & PFD Consistency** | Optional comparison against a line list (`.xlsx`/`.csv`) and PFD PDF |
+| **Cross-Sheet Connectors** | Off-page connector (OPC) links across multiple P&ID sheets |
+| **Reports** | Exports clean **`report.html`** and **`report.xlsx`** reports locally (no paid APIs) |
 
 ## Install
 
