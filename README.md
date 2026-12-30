@@ -4,6 +4,8 @@ Screens P&ID PDFs for common design gaps and drawing inconsistencies. It runs on
 
 ![How P&ID Reviewer works](assets/workflow.gif)
 
+![P&ID Reviewer scanning a sample P&ID and finding issues](assets/pid_demo.gif)
+
 - Relief on vessels and tanks
 - Control loop completeness
 - Valve fail positions
